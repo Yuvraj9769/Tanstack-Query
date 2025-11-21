@@ -1,7 +1,7 @@
 "use client";
 
 import { registerUser } from "@/services/userService";
-import RegisterFormValues from "@/types/user-signup/userSignupForm";
+import RegisterFormValues from "@/types/user/userSignupForm";
 import { useMutation } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";

@@ -14,17 +14,19 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Card } from "@/components/ui/card";
+import { Controller, SubmitHandler, useForm } from "react-hook-form";
+import { Todo } from "@/types";
 
 export function CreateTodoForm() {
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm<Todo>();
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-
-    if (!title.trim()) {
-      return;
-    }
+  const handleAddTodo: SubmitHandler<Todo> = async (data) => {
+    console.log("New Todo Data: ", data);
   };
 
   return (
@@ -33,9 +35,9 @@ export function CreateTodoForm() {
         Create New Todo
       </h2>
 
-      <form onSubmit={handleSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit(handleAddTodo)} className="space-y-4">
         {/* Title Input */}
-        <div>
+        <div className="space-y-2">
           <label
             htmlFor="title"
             className="block text-sm font-medium text-foreground mb-2"
@@ -44,11 +46,19 @@ export function CreateTodoForm() {
           </label>
           <Input
             id="title"
+            {...register("title", {
+              required: "Title is required",
+              validate: (value) => {
+                return value.trim().length > 0 || "Title cannot be empty";
+              },
+            })}
             placeholder="Enter todo title..."
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
             className="w-full"
           />
+
+          {errors?.title && (
+            <p className="text-red-500 text-sm">{errors?.title?.message}</p>
+          )}
         </div>
 
         {/* Description Input */}
@@ -62,8 +72,7 @@ export function CreateTodoForm() {
           <Textarea
             id="description"
             placeholder="Enter todo description (optional)..."
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
+            {...register("description")}
             className="w-full min-h-24"
           />
         </div>
@@ -76,18 +85,26 @@ export function CreateTodoForm() {
           >
             Priority
           </label>
-          <Select>
-            <SelectTrigger id="priority">Select Priority</SelectTrigger>
-            <SelectContent>
-              <SelectItem value="low">Low</SelectItem>
-              <SelectItem value="medium">Medium</SelectItem>
-              <SelectItem value="high">High</SelectItem>
-            </SelectContent>
-          </Select>
+          <Controller
+            name="priority"
+            control={control}
+            render={({ field }) => (
+              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                <SelectTrigger>
+                  <SelectValue placeholder="Select Priority" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="low">Low</SelectItem>
+                  <SelectItem value="medium">Medium</SelectItem>
+                  <SelectItem value="high">High</SelectItem>
+                </SelectContent>
+              </Select>
+            )}
+          />
         </div>
 
         {/* Submit Button */}
-        <Button type="submit" className="w-full">
+        <Button type="submit" className="w-full cursor-pointer">
           Create Todo
         </Button>
       </form>

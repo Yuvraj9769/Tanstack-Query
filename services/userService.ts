@@ -1,6 +1,6 @@
 import axiosClient from "@/lib/axiosClient";
-import { userLoginForm } from "@/types/user-login/userLoginForm";
-import RegisterFormValues from "@/types/user-signup/userSignupForm";
+import { userLoginForm } from "@/types/user/userLoginForm";
+import RegisterFormValues from "@/types/user/userSignupForm";
 
 export const registerUser = async (data: RegisterFormValues) => {
   const response = await axiosClient.post("/auth/user/register", data);

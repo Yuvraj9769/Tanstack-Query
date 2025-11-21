@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
-import RegisterFormValues from "@/types/user-signup/userSignupForm";
+import RegisterFormValues from "@/types/user/userSignupForm";
 import { useRegister } from "@/hooks/useRegister";
 
 export default function RegisterPage() {
@@ -116,7 +116,11 @@ export default function RegisterPage() {
             )}
           </div>
 
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <Button
+            type="submit"
+            className="w-full cursor-pointer"
+            disabled={isPending}
+          >
             {isPending ? "Creating account..." : "Create account"}
           </Button>
         </form>

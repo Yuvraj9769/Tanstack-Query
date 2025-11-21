@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { userLoginForm } from "@/types/user-login/userLoginForm";
+import { userLoginForm } from "@/types/user/userLoginForm";
 import { useLogin } from "@/hooks/useLogin";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
@@ -97,7 +97,11 @@ export default function LoginPage() {
             )}
           </div>
 
-          <Button type="submit" className="w-full" disabled={isPending}>
+          <Button
+            type="submit"
+            className="w-full cursor-pointer"
+            disabled={isPending}
+          >
             {isPending ? "Signing in..." : "Sign in"}
           </Button>
         </form>
